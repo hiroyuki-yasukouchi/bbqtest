@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BBQ参加申し込みフォーム</title>
+    <style>
+        body {
+            font-family: "Helvetica Neue", Arial, "Hiragino Kaku Gothic ProN", "Hiragino Sans", Meiryo, sans-serif;
+            background-color: #f7f5f0;
+            color: #333;
+            line-height: 1.6;
+            padding: 20px;
+        }
+        .form-container {
+            max-width: 600px;
+            margin: 0 auto;
+            background: #ffffff;
+            padding: 30px;
+            border-radius: 8px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+            border-top: 8px solid #e67e22; /* BBQをイメージしたオレンジ色 */
+        }
+        h2 {
+            text-align: center;
+            color: #e67e22;
+            margin-bottom: 30px;
+        }
+        .form-group {
+            margin-bottom: 25px;
+        }
+        label {
+            display: block;
+            font-weight: bold;
+            margin-bottom: 8px;
+        }
+        .required {
+            background-color: #e74c3c;
+            color: white;
+            font-size: 0.75rem;
+            padding: 2px 6px;
+            border-radius: 4px;
+            margin-left: 8px;
+            vertical-align: middle;
+        }
+        .optional {
+            background-color: #95a5a6;
+            color: white;
+            font-size: 0.75rem;
+            padding: 2px 6px;
+            border-radius: 4px;
+            margin-left: 8px;
+            vertical-align: middle;
+        }
+        input[type="text"],
+        input[type="email"],
+        input[type="tel"],
+        select,
+        textarea {
+            width: 100%;
+            padding: 10px;
+            border: 1px solid #ccc;
+            border-radius: 4px;
+            box-sizing: border-box;
+            font-size: 1rem;
+        }
+        input[type="text"]:focus,
+        input[type="email"]:focus,
+        input[type="tel"]:focus,
+        select:focus,
+        textarea:focus {
+            border-color: #e67e22;
+            outline: none;
+            box-shadow: 0 0 5px rgba(230, 126, 34, 0.3);
+        }
+        .radio-group, .checkbox-group {
+            margin-top: 5px;
+        }
+        .radio-group label, .checkbox-group label {
+            display: inline-block;
+            font-weight: normal;
+            margin-right: 15px;
+            cursor: pointer;
+        }
+        textarea {
+            resize: vertical;
+            height: 100px;
+        }
+        button {
+            display: block;
+            width: 100%;
+            padding: 14px;
+            background-color: #e67e22;
+            color: white;
+            border: none;
+            border-radius: 4px;
+            font-size: 1.1rem;
+            font-weight: bold;
+            cursor: pointer;
+            transition: background 0.3s;
+        }
+        button:hover {
+            background-color: #d35400;
+        }
+    </style>
+</head>
+<body>
+
+<div class="form-container">
+    <h2>BBQ 参加申し込みフォーム</h2>
+    
+    <form action="#" method="POST">
+        
+        <div class="form-group">
+            <label for="name">お名前<span class="required">必須</span></label>
+            <input type="text" id="name" name="name" placeholder="山田 太郎" required>
+        </div>
+
+        <div class="form-group">
+            <label for="email">メールアドレス<span class="required">必須</span></label>
+            <input type="email" id="email" name="email" placeholder="example@email.com" required>
+        </div>
+
+        <div class="form-group">
+            <label for="tel">電話番号<span class="required">必須</span></label>
+            <input type="tel" id="tel" name="tel" placeholder="090-1234-5678" required>
+        </div>
+
+        <div class="form-group">
+            <label for="adults">大人の参加人数<span class="required">必須</span></label>
+            <select id="adults" name="adults" required>
+                <option value="">選択してください</option>
+                <option value="1">1人</option>
+                <option value="2">2人</option>
+                <option value="3">3人</option>
+                <option value="4以上">4人以上</option>
+            </select>
+        </div>
+
+        <div class="form-group">
+            <label for="children">子供の参加人数<span class="required">必須</span></label>
+            <select id="children" name="children" required>
+                <option value="0">なし</option>
+                <option value="1">1人</option>
+                <option value="2">2人</option>
+                <option value="3以上">3人以上</option>
+            </select>
+        </div>
+
+        <div class="form-group">
+            <label for="child-age">お子様の年齢（いる場合）<span class="optional">任意</span></label>
+            <input type="text" id="child-age" name="child_age" placeholder="例：5歳と8歳">
+        </div>
+
+        <div class="form-group">
+            <label>当日の交通手段<span class="required">必須</span></label>
+            <div class="radio-group">
+                <label><input type="radio" name="transport" value="公共交通機関" required> 公共交通機関</label>
+                <label><input type="radio" name="transport" value="自家用車"> 自家用車</label>
+                <label><input type="radio" name="transport" value="その他"> その他</label>
+            </div>
+        </div>
+
+        <div class="form-group">
+            <label for="allergy">アレルギーや苦手な食材の有無<span class="required">必須</span></label>
+            <input type="text" id="allergy" name="allergy" placeholder="例：エビアレルギーあり、特になし、など" required>
+        </div>
+
+        <div class="form-group">
+            <label>お酒の飲酒について（複数選択可）<span class="required">必須</span></label>
+            <div class="checkbox-group">
+                <label><input type="checkbox" name="drink" value="アルコール"> アルコールを飲む</label>
+                <label><input type="checkbox" name="drink" value="ソフトドリンク"> ソフトドリンクのみ</label>
+                <label><input type="checkbox" name="drink" value="運転のため不可"> 運転するため飲まない</label>
+            </div>
+        </div>
+
+        <div class="form-group">
+            <label for="message">備考・主催者へのメッセージ<span class="optional">任意</span></label>
+            <textarea id="message" name="message" placeholder="遅れて参加する、などの連絡事項があればご記入ください。"></textarea>
+        </div>
+
+        <button type="submit">この内容で申し込む</button>
+
+    </form>
+</div>
+
+</body>
+</html>
